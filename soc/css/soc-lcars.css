@@ -1,0 +1,17 @@
+/* SOC UI on top of Pi-hole's original LCARS theme: keep LCARS identity; add lion, Arabic font fallback, RTL text, toggles. */
+html.soc-lcars body, html.soc-lcars .content-wrapper, html.soc-lcars .main-sidebar { font-family: Antonio, Oswald, "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif; }
+html.soc-lcars .main-header .logo { display: flex; align-items: center; justify-content: center; gap: 8px; }
+html.soc-lcars .main-header .logo::before { content: ""; flex: 0 0 32px; width: 32px; height: 32px; background: url("../img/lion.svg") center / contain no-repeat; }
+html.soc-lcars img.loginpage-logo, html.soc-lcars img.logo-img { content: url("../img/lion.svg"); object-fit: contain; }
+html.soc-lcars .user-panel > .image { display: none !important; }
+html.soc-lcars[dir="rtl"] .content, html.soc-lcars[dir="rtl"] .sidebar-menu, html.soc-lcars[dir="rtl"] .modal-content, html.soc-lcars[dir="rtl"] .login-box { direction: rtl; text-align: start; }
+html.soc-lcars[dir="rtl"] .content code, html.soc-lcars[dir="rtl"] .content pre, html.soc-lcars [dir="ltr"] { direction: ltr; unicode-bidi: isolate; }
+html.soc-lcars .soc-tool-item { display: flex; align-items: center; margin: 0 4px; }
+html.soc-lcars .soc-tool { height: 34px; min-width: 34px; padding: 0 10px; border: 0; border-radius: 17px; background: #f90; color: #000; font: 600 13px/1 Antonio, "IBM Plex Sans Arabic", sans-serif; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; }
+html.soc-lcars .soc-tool:hover { background: #fc6; color: #000; }
+html.soc-lcars .soc-theme-list > li > a { display: flex; gap: 8px; align-items: center; }
+html.soc-lcars .soc-theme-list > li.active > a { font-weight: 700; }
+html.soc-lcars .soc-theme-default { margin-inline-start: auto; font-size: 11px; opacity: .8; }
+html.soc-lcars .soc-floating-tools { position: fixed; top: 12px; inset-inline-end: 12px; z-index: 2000; }
+html.soc-lcars .soc-floating-nav { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+html.soc-lcars .soc-floating-nav .dropdown-menu { top: 40px; right: 0; left: auto; }

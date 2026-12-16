@@ -1,0 +1,8 @@
+*.tmp
+*.bak
+*.swp
+.DS_Store
+node_modules/
+*.sid
+.webpw
+backup/
