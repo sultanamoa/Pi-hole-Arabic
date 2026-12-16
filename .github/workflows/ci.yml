@@ -17,10 +17,35 @@ jobs:
         run: for f in soc/js/*.js soc/i18n/*.js; do node --check "$f"; done
       - name: Secret scan (gitleaks)
         run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source /repo -v --redact
+  patches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patches are reproducible from upstream tags
+        run: |
+          for d in patches/*/; do
+            v=$(basename "$d"); tools/add-version.sh "$v"
+          done
+          git diff --exit-code -- patches
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "matrix=$(bash tests/matrix.sh)" >> "$GITHUB_OUTPUT"
   integration:
     runs-on: ubuntu-latest
-    needs: lint
+    needs: [lint, matrix]
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    name: integration (web ${{ matrix.web }}, pihole ${{ matrix.image }})
     steps:
       - uses: actions/checkout@v4
       - name: Install / uninstall in official Pi-hole container
+        env:
+          PIHOLE_IMAGE: pihole/pihole:${{ matrix.image }}
+          EXPECT_WEB: ${{ matrix.web }}
         run: bash tests/integration.sh
