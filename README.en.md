@@ -96,6 +96,10 @@ Measured coverage: **91.3 %** of the unique visible strings (683 of 748) on 19 p
 - A Pi-hole update resets the files; run `update.sh`.
 - Unsupported versions are refused.
 
+## Adding a new Pi-hole version (maintainers)
+
+As of this writing v6.6.1 is the latest upstream web release. When a new one appears: `tools/add-version.sh <web tag> <pihole image tag>` (needs git + python3) fetches the upstream tag, regenerates `patches/<tag>/` with hashes (it fails if an anchor is missing) and records the matching Docker image in `patches/<tag>/IMAGE`. CI then tests that version in a matrix (install, reinstall, uninstall, DNS) and checks that all patches are reproducible from upstream. Review the result visually before releasing.
+
 ## Maintainer
 
 Maintained by [sultanamoa](https://github.com/sultanamoa), developed with the assistance of AI tools.

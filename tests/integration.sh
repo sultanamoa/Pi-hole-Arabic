@@ -17,7 +17,9 @@ for _ in $(seq 1 60); do
   [ "$(ex "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/admin/login" || true)" = 200 ] && break; sleep 2
 done
 [ "$(ex "curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/admin/login")" = 200 ] || fail "Pi-hole web did not come up"
-echo "web version: $(ex "git -C $ADMIN describe --tags 2>/dev/null || grep WEB_VERSION /etc/pihole/versions")"
+WEBV="$(ex "git -C $ADMIN describe --tags 2>/dev/null || sed -n s/^WEB_VERSION=//p /etc/pihole/versions")"
+echo "web version: $WEBV"
+[ -z "${EXPECT_WEB:-}" ] || [ "$WEBV" = "$EXPECT_WEB" ] || fail "image has web $WEBV, expected $EXPECT_WEB (fix patches/<ver>/IMAGE)"
 
 orig="$(ex "cd $ADMIN && sha256sum $FILES")"
 docker cp "$ROOT" "$NAME:/tmp/pha"
