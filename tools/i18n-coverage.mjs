@@ -12,7 +12,7 @@ let chromium;
 try { ({ chromium } = await import('playwright')); } catch { chromium = createRequire((process.env.PLAYWRIGHT_DIR || '.') + '/package.json')('playwright').chromium; }
 const pages = ['index', 'queries', 'groups', 'groups/clients', 'groups/domains', 'groups/lists', 'settings/system', 'settings/dns', 'settings/dhcp', 'settings/dnsrecords', 'settings/api', 'settings/privacy', 'settings/teleporter', 'settings/all', 'gravity', 'search', 'interfaces', 'network', 'messages'];
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
-const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: 'en-US' });
 await ctx.addInitScript(() => { try { localStorage.setItem('soc.lang', 'ar'); localStorage.setItem('expert_settings', 'true'); } catch (e) { /* ignore */ } });
 const p = await ctx.newPage();
 await p.goto(BASE + '/login'); await p.fill('#current-password', PW);

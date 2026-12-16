@@ -11,7 +11,8 @@ const combos = [['ar', 'dark'], ['en', 'light']];
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const problems = [];
 for (const [lang, theme] of combos) {
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  // explicit locale: headless Chromium on a C/POSIX host reports navigator.language "en-US@posix", which makes upstream Intl.NumberFormat calls throw
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: lang === 'ar' ? 'ar-SA' : 'en-US' });
   await ctx.addInitScript(([l, t]) => {
     try { localStorage.setItem('soc.lang', l); localStorage.setItem('soc.theme', t); } catch (e) { /* ignore */ }
     document.addEventListener('securitypolicyviolation', e => { (window.__csp ||= []).push(`${e.violatedDirective} ${e.blockedURI}`); });
