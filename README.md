@@ -60,7 +60,7 @@ docker cp Pi-hole-Arabic pihole:/tmp/
 docker exec -u root pihole bash /tmp/Pi-hole-Arabic/install.sh
 ```
 
-> هذه الصيغة نموذج؛ عدّل اسم الحاوية حسب بيئتك.
+> هذه الصيغة نموذج؛ عدّل اسم الحاوية حسب بيئتك. تم التحقق من الأوامر على صورة `pihole/pihole` الرسمية (يُنسخ المجلد إلى `/tmp/Pi-hole-Arabic`؛ احذفه بعد التثبيت بالأمر `docker exec pihole rm -rf /tmp/Pi-hole-Arabic`). التثبيت داخل نظام ملفات الحاوية، فأعد تشغيل `install.sh` بعد إعادة إنشاء الحاوية.
 
 ## الإزالة
 
