@@ -60,7 +60,7 @@ docker cp Pi-hole-Arabic pihole:/tmp/
 docker exec -u root pihole bash /tmp/Pi-hole-Arabic/install.sh
 ```
 
-> Example only; adjust the container name.
+> Example only; adjust the container name. Verified against the official `pihole/pihole` image (the copy lands in `/tmp/Pi-hole-Arabic`; remove it afterwards with `docker exec pihole rm -rf /tmp/Pi-hole-Arabic`). The overlay lives inside the container filesystem, so run `update.sh` again after recreating the container, or mount `/var/www/html/admin` as a volume.
 
 ## Uninstall
 
