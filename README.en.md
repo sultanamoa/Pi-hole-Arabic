@@ -86,7 +86,7 @@ Original files are saved before modification in `/var/backups/pihole-arabic` (ov
 
 ## Translation status
 
-Translation is **not 100%**: setting descriptions provided by the Pi-hole API and some library strings (e.g. moment.js) remain in English.
+Measured coverage: **91.3 %** of the unique visible strings (683 of 748) on 19 pages in Arabic mode, with Expert settings enabled (`node tools/i18n-coverage.mjs`, Pi-hole web v6.6.1). Setting descriptions from the Pi-hole API and dates are translated; the remaining English text is mostly the long help paragraphs on the DNS/DHCP/API/Teleporter pages. Dates use a locally bundled Arabic moment.js locale with Latin digits.
 
 ## Known issues
 

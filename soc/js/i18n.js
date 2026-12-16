@@ -10,7 +10,7 @@
 
   var ATTRS = ["placeholder", "title", "aria-label", "data-original-title", "data-title", "alt", "data-lookatme-text"];
   var SKIP = /^(CODE|PRE|SCRIPT|STYLE|TEXTAREA|NOSCRIPT|KBD|SAMP|SVG|CANVAS|OPTION)$/;
-  var seen = { total: 0, missed: {} };
+  var seen = { total: 0, missed: {}, ok: {} };
   var IPV4 = /^\d{1,3}(\.\d{1,3}){3}(:\d+)?(#\d+)?$/;
   var IPV6 = /^[0-9a-f:.]*:[0-9a-f:.]*(%\S+)?$/i;
   var HOST = /^[a-z0-9_*-]+(\.[a-z0-9_-]+)+\.?$/i;
@@ -40,7 +40,8 @@
       }
     }
     seen.total++;
-    if (!out) { if (/[\u0600-\u06FF]/.test(key)) return null; if (seen.missed[key] === undefined && key.length < 120) seen.missed[key] = 1; return null; }
+    if (!out) { if (/[\u0600-\u06FF]/.test(key)) return null; if (seen.missed[key] === undefined) seen.missed[key] = 1; return null; }
+    if (out !== key) seen.ok[key] = 1;
     return lead + out + trail;
   }
   SOC.t = function (s) { return SOC.lang === "ar" ? (tr(s) || s) : s; };
