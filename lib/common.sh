@@ -1,3 +1,4 @@
+# shellcheck shell=bash disable=SC2034  # sourced library: variables are used by install/uninstall/update
 # shared helpers (sourced). Pure bash + coreutils + sha256sum; no python needed. Never restarts any service.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
