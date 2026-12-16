@@ -12,3 +12,4 @@ Pi-hole is a trademark of Pi-hole LLC.
   project without the owner's written permission.
 - Font Awesome, Bootstrap, AdminLTE, jQuery, DataTables, Chart.js etc. are loaded from the Pi-hole installation itself and are
   not redistributed here.
+- moment.js Arabic (Libya) locale (embedded in soc/i18n/ar.js): Copyright (c) JS Foundation and other contributors, MIT License.

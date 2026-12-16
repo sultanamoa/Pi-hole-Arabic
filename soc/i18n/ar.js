@@ -274,6 +274,292 @@
 "hole": "hole",
 "Docker": "Docker"
 });
+
+  /* Pi-hole FTL config descriptions (served by /api/config, shown line by line on the settings pages) */
+  Object.assign(E, {
+"- \"<domain>\": Domain used for the reverse server feature (e.g., \"fritz.box\")": "- \"<domain>\": النطاق المستخدم لميزة الخادم العكسي (مثل \"fritz.box\")",
+"- \"<enabled>\": either \"true\" or \"false\"": "- \"<enabled>\": إما \"true\" أو \"false\"",
+"- \"<server>[#<port>]\": Target server to be used for the reverse server feature": "- \"<server>[#<port>]\": الخادم الهدف المستخدم لميزة الخادم العكسي",
+"- IP blocking mode is used and this query is to be blocked": "وضع حظر IP مفعّل وسيُحظر هذا الاستعلام",
+"- Query Log (/api/queries)": "سجل الاستعلامات (/api/queries)",
+"- Top Clients (/api/stats/top_clients)": "أكثر العملاء (/api/stats/top_clients)",
+"- Top Clients (/api/stats/top_domains)": "أكثر النطاقات (/api/stats/top_domains)",
+"- X-DNS-Prefetch-Control: off: Usually browsers proactively perform domain name resolution on links that the user may choose to follow. We disable DNS prefetching here.": "X-DNS-Prefetch-Control: off: تقوم المتصفحات عادةً بتحليل أسماء النطاقات مسبقًا للروابط التي قد يتبعها المستخدم. نعطّل الجلب المسبق لـ DNS هنا.",
+"- X-Frame-Options: DENY: The page can not be displayed in a frame, regardless of the site attempting to do so.": "X-Frame-Options: DENY: لا يمكن عرض الصفحة داخل إطار، أيًّا كان الموقع الذي يحاول ذلك.",
+"- regular expressions with the ;reply=IP regex extension.": "التعبيرات النمطية مع امتداد regex ‎;reply=IP.",
+"... in the set interval before rate-limiting?": "... ضمن الفترة المحددة قبل تطبيق تحديد المعدل؟",
+"A comma-separated list of <[ip_address:]port>": "قائمة منافذ مفصولة بفواصل بصيغة <[ip_address:]port>",
+"A positive floating point value in the unit defined below": "قيمة عشرية موجبة بالوحدة المحددة أدناه",
+"A positive integer value": "عدد صحيح موجب",
+"A positive integer value between 0 and 100": "عدد صحيح موجب بين 0 و100",
+"A positive integer value between 0 and 300": "عدد صحيح موجب بين 0 و300",
+"A positive integer value in days": "عدد صحيح موجب بالأيام",
+"A positive integer value in days, or 0 to disable the database": "عدد صحيح موجب بالأيام، أو 0 لتعطيل قاعدة البيانات",
+"A positive integer value in seconds": "عدد صحيح موجب بالثواني",
+"A positive integer value in seconds up to 86400": "عدد صحيح موجب بالثواني حتى 86400",
+"A positive integer value in seconds, or any negative to disable this feature": "عدد صحيح موجب بالثواني، أو أي قيمة سالبة لتعطيل هذه الميزة",
+"A positive integer value in seconds, or zero to disable caching of upstream blocked queries": "عدد صحيح موجب بالثواني، أو صفر لتعطيل التخزين المؤقت للاستعلامات المحظورة من المصدر",
+"A positive integer value, or 0 for default (50)": "عدد صحيح موجب، أو 0 للقيمة الافتراضية (50)",
+"A signed integer value between -20 and 19, or -999 to disable niceness": "عدد صحيح بين -20 و19، أو -999 لتعطيل niceness",
+"A string in the format \"<name>[,<name>....],[<IPv4-address>],[<IPv6-address>][,<TTL>]\"": "نص بالصيغة \"<name>[,<name>....],[<IPv4-address>],[<IPv6-address>][,<TTL>]\"",
+"A temporary directory where Pi-hole can store files during gravity updates. This directory must be writable by the user running gravity (typically pihole).": "مجلد مؤقت يخزّن فيه Pi-hole الملفات أثناء تحديث Gravity. يجب أن يكون قابلًا للكتابة من المستخدم الذي يشغّل Gravity (عادةً pihole).",
+"A valid ACL": "ACL صالحة",
+"A valid IPv4 address or empty string (\"\")": "عنوان IPv4 صالح أو نص فارغ (\"\")",
+"A valid IPv4 address, or empty string (\"\")": "عنوان IPv4 صالح، أو نص فارغ (\"\")",
+"A valid IPv4 address, or empty string (\"\"). For wildcard (0.0.0.0)": "عنوان IPv4 صالح، أو نص فارغ (\"\"). لحرف البدل (0.0.0.0)",
+"A valid IPv6 address or empty string (\"\")": "عنوان IPv6 صالح أو نص فارغ (\"\")",
+"A valid IPv6 address, or empty string (\"\"). For wildcard (::)": "عنوان IPv6 صالح، أو نص فارغ (\"\"). لحرف البدل (::)",
+"A valid NTP upstream server": "خادم NTP صالح",
+"A valid Pi-hole password": "كلمة مرور Pi-hole صالحة",
+"A valid Pi-hole password hash": "تجزئة كلمة مرور Pi-hole صالحة",
+"A valid RTC device path, or empty string (\"\") for auto-discovery": "مسار جهاز RTC صالح، أو نص فارغ (\"\") للاكتشاف التلقائي",
+"A valid TLS certificate file (*.pem)": "ملف شهادة TLS صالح (*.pem)",
+"A valid TOTP secret (20 Bytes in Base32 encoding)": "سر TOTP صالح (20 بايت بترميز Base32)",
+"A valid URL prefix or empty": "بادئة URL صالحة أو فارغة",
+"A valid absolute path not containing \"/etc/pihole\"": "مسار مطلق صالح لا يحتوي على \"/etc/pihole\"",
+"A valid domain": "نطاق صالح",
+"A valid subpath, both slashes are needed!": "مسار فرعي صالح، ويلزم وجود الشرطتين المائلتين!",
+"API password hash": "تجزئة كلمة مرور API",
+"Add an A, AAAA and PTR record to the DNS. This adds a singular name to the DNS with associated IPv4 (A) and IPv6 (AAAA) records": "إضافة سجل A وAAAA وPTR إلى DNS. يضيف اسمًا مفردًا إلى DNS مع سجلات IPv4 (A) وIPv6 (AAAA) المرتبطة به",
+"Additional HTTP headers added to the web server responses.": "ترويسات HTTP إضافية تُضاف إلى ردود خادم الويب.",
+"Additional lines to inject into the generated dnsmasq configuration.": "أسطر إضافية تُحقن في تهيئة dnsmasq المولَّدة.",
+"Additional options passed directly to the web server.": "خيارات إضافية تُمرَّر مباشرة إلى خادم الويب.",
+"Address of the gateway to be used (typically the address of your router in a home installation)": "عنوان البوابة المراد استخدامها (عادةً عنوان الموجّه في الشبكات المنزلية)",
+"Allow all queries when the database is busy.": "السماح بجميع الاستعلامات عندما تكون قاعدة البيانات مشغولة.",
+"Allow destructive API calls (e.g. restart DNS server, flush logs, ...)": "السماح باستدعاءات API المدمّرة (مثل إعادة تشغيل خادم DNS، مسح السجلات، ...)",
+"An array of HTTP headers": "مصفوفة من ترويسات HTTP",
+"An array of permitted CivetWeb options": "مصفوفة من خيارات CivetWeb المسموح بها",
+"An array of regular expressions describing clients": "مصفوفة من التعبيرات النمطية التي تصف العملاء",
+"An array of regular expressions describing domains": "مصفوفة من التعبيرات النمطية التي تصف النطاقات",
+"Any FTL database": "أي قاعدة بيانات FTL",
+"Any Pi-hole gravity database": "أي قاعدة بيانات Gravity لـ Pi-hole",
+"Any Pi-hole macvendor database": "أي قاعدة بيانات macvendor لـ Pi-hole",
+"Any available valid (1 - 65535) port number": "أي رقم منفذ صالح (1 - 65535)",
+"Any existing world-writable writable directory": "أي مجلد موجود قابل للكتابة من الجميع",
+"Any valid domain": "أي نطاق صالح",
+"Any valid netmask, or an empty string (\"\") for auto-discovery": "أي قناع شبكة صالح، أو نص فارغ (\"\") للاكتشاف التلقائي",
+"Any writable file": "أي ملف قابل للكتابة",
+"Any writable pcap file": "أي ملف pcap قابل للكتابة",
+"Array of CNAMEs, each one in the following form: \"<cname>,<target>[,<TTL>]\"": "مصفوفة CNAME، كل عنصر بالصيغة: \"<cname>,<target>[,<TTL>]\"",
+"Array of IP addresses and/or hostnames, optionally with a port (#...)": "مصفوفة عناوين IP و/أو أسماء مضيفين، مع منفذ اختياري (#...)",
+"Array of clients to be excluded from certain API responses (regex):": "مصفوفة عملاء مستثنين من بعض ردود API (regex):",
+"Array of custom DNS records": "مصفوفة سجلات DNS مخصصة",
+"Array of custom DNS records each one in HOSTS form: \"IP HOSTNAME [HOSTNAME ...]\"": "مصفوفة سجلات DNS مخصصة بصيغة HOSTS: \"IP HOSTNAME [HOSTNAME ...]\"",
+"Array of domains to be excluded from certain API responses (regex):": "مصفوفة نطاقات مستثناة من بعض ردود API (regex):",
+"Array of reverse servers each one in the following form:": "مصفوفة خوادم عكسية، كل عنصر بالصيغة:",
+"Array of valid dnsmasq config line options": "مصفوفة خيارات صالحة لأسطر تهيئة dnsmasq",
+"Block all queries when the database is busy.": "حظر جميع الاستعلامات عندما تكون قاعدة البيانات مشغولة.",
+"Cache size of the DNS server. Note that expiring cache entries naturally make room for new insertions over time.": "حجم الذاكرة المؤقتة لخادم DNS. لاحظ أن المدخلات المنتهية تُخلي المكان تلقائيًا للإدراجات الجديدة بمرور الوقت.",
+"Celsius": "سيلسيوس",
+"Control whether FTL should attempt to obtain client names from the network table by MAC address.": "التحكم في ما إذا كان على FTL محاولة الحصول على أسماء العملاء من جدول الشبكة عبر عنوان MAC.",
+"Controls if FTLDNS should print extended details about regex matching into FTL.log.": "يتحكم في ما إذا كان FTLDNS سيطبع تفاصيل موسّعة عن مطابقة regex في FTL.log.",
+"Custom IPv4 address for IP blocking mode": "عنوان IPv4 مخصص لوضع حظر IP",
+"Custom IPv4 address for the Pi-hole host": "عنوان IPv4 مخصص لمضيف Pi-hole",
+"Custom IPv6 address for IP blocking mode": "عنوان IPv6 مخصص لوضع حظر IP",
+"Custom IPv6 address for the Pi-hole host": "عنوان IPv6 مخصص لمضيف Pi-hole",
+"DHCP server settings": "إعدادات خادم DHCP",
+"DNS server settings": "إعدادات خادم DNS",
+"Database settings": "إعدادات قاعدة البيانات",
+"Debug monitoring of /etc/pihole filesystem events": "تتبّع أحداث نظام الملفات في /etc/pihole للتصحيح",
+"Debug monitoring of the webserver (CivetWeb) events": "تتبّع أحداث خادم الويب (CivetWeb) للتصحيح",
+"Debug settings": "إعدادات التصحيح",
+"Defaults to 47 days. A minimum of 7 days is enforced.": "القيمة الافتراضية 47 يومًا، والحد الأدنى المفروض 7 أيام.",
+"Don't do any hourly PTR lookups. This means we look host names up exactly once (when we first see a client) and never again. You may miss future changes of host names.": "عدم إجراء أي استعلامات PTR دورية. أي تُحلَّل أسماء المضيفين مرة واحدة فقط (عند أول ظهور للعميل) ولا تُحدَّث لاحقًا، وقد تفوتك تغييرات الأسماء مستقبلًا.",
+"Don't hide anything, all statistics are available.": "عدم إخفاء أي شيء، وتتوفر جميع الإحصاءات.",
+"Don't use this setting if you are not using a reverse proxy!": "لا تستخدم هذا الإعداد إن لم تكن تستخدم وكيلًا عكسيًا (reverse proxy)!",
+"End address of the DHCP address pool": "عنوان نهاية نطاق عناوين DHCP",
+"Example 1: \"+127.0.0.1,+[::1]\" ---> deny all access, except from 127.0.0.1 and ::1": "مثال 1: \"+127.0.0.1,+[::1]\" ---> رفض كل الوصول عدا من 127.0.0.1 و::1",
+"Example 2: \"+192.168.0.0/16\" ---> deny all accesses, except from the 192.168.0.0/16 subnet": "مثال 2: \"+192.168.0.0/16\" ---> رفض كل الوصول عدا من الشبكة الفرعية 192.168.0.0/16",
+"Example 3: \"+[::]/0\" ---> allow only IPv6 access.": "مثال 3: \"+[::]/0\" ---> السماح بوصول IPv6 فقط.",
+"Explanation of individual components:": "شرح المكوّنات:",
+"Extensive information about hostname resolution like which DNS servers are used in the first and second hostname resolving tries (only affecting internally generated PTR queries).": "معلومات موسّعة عن تحليل أسماء المضيفين، مثل خوادم DNS المستخدمة في المحاولتين الأولى والثانية (تؤثر فقط على استعلامات PTR المولّدة داخليًا).",
+"FTL uses dynamically allocated vectors for various tasks. This config option enables extensive debugging information such as information about allocation, referencing, deletion, and appending.": "يستخدم FTL متجهات مخصّصة ديناميكيًا لمهام متعددة. يفعّل هذا الخيار معلومات تصحيح موسّعة عن التخصيص والإسناد والحذف والإلحاق.",
+"Fahrenheit": "فهرنهايت",
+"File locations": "مواقع الملفات",
+"For networks which receive DHCP service via a relay agent, we cannot determine the netmask itself, so it should explicitly be specified, otherwise Pi-hole guesses based on the class (A, B or C) of the network address.": "في الشبكات التي تحصل على DHCP عبر وكيل ترحيل (relay)، لا يمكن تحديد قناع الشبكة، لذا يجب تحديده صراحةً وإلا سيخمّنه Pi-hole اعتمادًا على فئة عنوان الشبكة (A أو B أو C).",
+"Hide domains and clients. This setting disables Top Domains, Top Ads, Top Clients and Clients over time.": "إخفاء النطاقات والعملاء. يعطّل هذا الإعداد أكثر النطاقات وأكثر الإعلانات وأكثر العملاء ونشاط العملاء عبر الزمن.",
+"Hide domains. This setting disables Top Domains and Top Ads": "إخفاء النطاقات. يعطّل هذا الإعداد أكثر النطاقات وأكثر الإعلانات.",
+"High-contrast dark": "تباين عالٍ داكن",
+"High-contrast light": "تباين عالٍ فاتح",
+"How long should IP addresses be kept in the network_addresses table [days]? IP addresses (and associated host names) older than the specified number of days are removed to avoid dead entries in the network overview table.": "المدة التي تُحفظ فيها عناوين IP في جدول network_addresses [أيام]؟ تُزال عناوين IP (وأسماء المضيفين المرتبطة بها) الأقدم من هذا العدد لتفادي المدخلات الميتة في جدول نظرة الشبكة.",
+"How long should queries be stored in the database [days]?": "المدة التي تُخزَّن فيها الاستعلامات في قاعدة البيانات [أيام]؟",
+"How many queries are permitted...": "كم عدد الاستعلامات المسموح بها...",
+"How much history should be imported from the database and returned by the API [seconds]? (max 24hrs = 86400)": "مقدار السجل المستورد من قاعدة البيانات والمُعاد عبر API [ثوانٍ]؟ (الحد الأقصى 24 ساعة = 86400)",
+"How often do we store queries in FTL's database [seconds]?": "كم مرة تُخزَّن الاستعلامات في قاعدة بيانات FTL [ثوانٍ]؟",
+"How should FTL handle queries when the gravity database is not available?": "كيف يتعامل FTL مع الاستعلامات عندما تكون قاعدة بيانات Gravity غير متاحة؟",
+"How should FTL reply to blocked queries?": "كيف يرد FTL على الاستعلامات المحظورة؟",
+"IPv4 address to listen on for NTP requests": "عنوان IPv4 للاستماع لطلبات NTP",
+"IPv6 address to listen on for NTP requests": "عنوان IPv6 للاستماع لطلبات NTP",
+"If a session is inactive for more than this time, it will be terminated. Sessions are continuously refreshed by the web interface, preventing sessions from timing out while the web interface is open.": "إذا بقيت الجلسة خاملة لأكثر من هذه المدة فستُنهى. تُجدَّد الجلسات باستمرار من واجهة الويب، فلا تنتهي ما دامت الواجهة مفتوحة.",
+"If disabled, only files within the path defined through webserver.paths.webhome and /api will be served.": "عند التعطيل، تُخدَّم فقط الملفات الواقعة ضمن المسار المعرَّف في webserver.paths.webhome و/api.",
+"If not configured as your DHCP server, Pi-hole typically won't be able to determine the names of devices on your local network. As a result, tables such as Top Clients will only show IP addresses.": "إذا لم يُضبط Pi-hole كخادم DHCP لديك، فغالبًا لن يتمكن من معرفة أسماء الأجهزة في شبكتك المحلية، وستعرض جداول مثل أكثر العملاء عناوين IP فقط.",
+"If set, queries for plain names, without dots or domain parts, are never forwarded to upstream nameservers": "عند التفعيل، لا تُعاد الاستعلامات عن الأسماء البسيطة (بلا نقاط أو أجزاء نطاق) إلى خوادم الأسماء الأعلى",
+"If set, the domain configured by dns.domain.name is considered local and queries for this domain are never forwarded upstream unless a dns.revServer is configured for this domain.": "عند التفعيل، يُعدّ النطاق المضبوط في dns.domain.name نطاقًا محليًا ولا تُعاد استعلاماته إلى الخوادم الأعلى ما لم يُضبط dns.revServer لهذا النطاق.",
+"If set, the domain is added to simple names (without a period) in /etc/hosts in the same way as for DHCP-derived names": "عند التفعيل، يُضاف النطاق إلى الأسماء البسيطة (بلا نقطة) في /etc/hosts بالطريقة نفسها المتبعة مع الأسماء المشتقة من DHCP",
+"If the lease time is given, then leases will be given for that length of time. If not given, the default lease time is one hour for IPv4 and one day for IPv6.": "إذا حُدّدت مدة التأجير فستُمنح العقود لهذه المدة. وإلا فالمدة الافتراضية ساعة واحدة لـ IPv4 ويوم واحد لـ IPv6.",
+"If this option is set, Pi-hole ignores all clients which are not explicitly configured through dhcp.hosts. This can be useful to prevent unauthorized clients from getting an IP address from the DHCP server.": "عند تفعيل هذا الخيار يتجاهل Pi-hole جميع العملاء غير المضبوطين صراحةً عبر dhcp.hosts. مفيد لمنع العملاء غير المصرّح لهم من الحصول على عنوان IP من خادم DHCP.",
+"If this value is not set (empty string), the web server will not be started and, hence, the API will not be available.": "إذا تُركت هذه القيمة فارغة (نص فارغ) فلن يبدأ خادم الويب وبالتالي لن يتوفر API.",
+"Ignore unknown DHCP clients.": "تجاهل عملاء DHCP غير المعروفين.",
+"In CODE mode, blocked queries will be enriched with EDNS info-code BLOCKED (15)": "في وضع CODE تُثرى الاستعلامات المحظورة برمز معلومات EDNS من نوع BLOCKED (15)",
+"In IP mode, blocked queries will be answered with the local IP addresses of your Pi-hole.": "في وضع IP تُجاب الاستعلامات المحظورة بعناوين IP المحلية لجهاز Pi-hole.",
+"In NODATA mode, blocked queries will be answered with an empty response (no answer section) and status NODATA. A NODATA response indicates that the domain exists, but there is no record for the requested query type.": "في وضع NODATA تُجاب الاستعلامات المحظورة برد فارغ (بلا قسم إجابة) وحالة NODATA. تشير هذه الحالة إلى أن النطاق موجود لكن لا يوجد سجل لنوع الاستعلام المطلوب.",
+"In NONE mode, no additional EDNS information is added to blocked queries": "في وضع NONE لا تُضاف أي معلومات EDNS إضافية إلى الاستعلامات المحظورة",
+"In TEXT mode, blocked queries will be enriched with EDNS info-code BLOCKED (15) and a text message describing the reason for the block": "في وضع TEXT تُثرى الاستعلامات المحظورة برمز معلومات EDNS من نوع BLOCKED (15) ورسالة نصية توضّح سبب الحظر",
+"Incorrectly formatted or config files specifying options which can only be defined once can result in conflicts with the automatic configuration of Pi-hole (see /etc/pihole/dnsmasq.conf) and may stop DNS resolution from working.": "قد تتعارض الملفات المنسّقة بشكل خاطئ أو التي تحدد خيارات لا تُعرَّف إلا مرة واحدة مع التهيئة التلقائية لـ Pi-hole (انظر /etc/pihole/dnsmasq.conf) وقد توقف تحليل DNS عن العمل.",
+"Interface to use for DNS (see also dns.listeningMode) and DHCP (if enabled). Leave empty for auto-detection.": "الواجهة المستخدمة لـ DNS (انظر أيضًا dns.listeningMode) و DHCP (إن كان مفعّلًا). اتركها فارغة للاكتشاف التلقائي.",
+"Interval in seconds between successive synchronization attempts with the NTP server": "الفاصل بالثواني بين محاولات المزامنة المتتالية مع خادم NTP",
+"Is the embedded DHCP server enabled?": "هل خادم DHCP المدمج مفعّل؟",
+"Kelvin": "كلفن",
+"List of CNAME records which indicate that <cname> is really <target>. If the <TTL> is given, it overwrites the value of local-ttl": "قائمة سجلات CNAME تبيّن أن <cname> هو في الحقيقة <target>. إذا حُدّدت <TTL> فإنها تستبدل قيمة local-ttl",
+"Log DNS queries and replies to pihole.log": "تسجيل استعلامات DNS وردودها في pihole.log",
+"Log additional information about queries and replies to pihole.log": "تسجيل معلومات إضافية عن الاستعلامات والردود في pihole.log",
+"Log information about script helpers, e.g., due to dhcp-script.": "تسجيل معلومات عن نصوص المساعدة (script helpers)، مثل dhcp-script.",
+"Log information regarding FTL's embedded event handling queue.": "تسجيل معلومات عن طابور معالجة الأحداث المدمج في FTL.",
+"Log information related to alias-client processing.": "تسجيل معلومات متعلقة بمعالجة alias-client.",
+"Log various important client events such as change of interface (e.g., client switching from WiFi to wired or VPN connection), as well as extensive reporting about how clients were assigned to its groups.": "تسجيل أحداث العملاء المهمة مثل تغيّر الواجهة (كتبديل العميل من WiFi إلى السلكي أو VPN)، مع تقرير موسّع عن كيفية تعيين العملاء إلى مجموعاتهم.",
+"Maximum number of worker threads allowed.": "الحد الأقصى لعدد خيوط المعالجة (worker threads) المسموح بها.",
+"Miscellaneous settings": "إعدادات متنوعة",
+"NTP upstream server to sync with, e.g., \"pool.ntp.org\". Note that the NTP server should be located as close as possible to you in order to minimize the time offset possibly introduced by different routing paths.": "خادم NTP للمزامنة معه، مثل \"pool.ntp.org\". يُفضَّل أن يكون الخادم الأقرب إليك لتقليل فرق الوقت الناتج عن اختلاف مسارات التوجيه.",
+"Network Time Sync settings": "إعدادات مزامنة الوقت عبر الشبكة",
+"Note about the default additional headers:": "ملاحظة حول الترويسات الإضافية الافتراضية:",
+"Note that backslashes \"\\\" need to be escaped, i.e. \"\\\\\" in this setting": "لاحظ أن الشرطة المائلة العكسية \"\\\" يجب تهريبها، أي \"\\\\\" في هذا الإعداد",
+"Note that large values may render whitelisting ineffective due to client-side caching of blocked queries.": "لاحظ أن القيم الكبيرة قد تُبطل فعالية قوائم السماح بسبب التخزين المؤقت للاستعلامات المحظورة لدى العميل.",
+"Note that the number of concurrent sessions is irrelevant if authentication is disabled as no sessions are used in this case.": "لاحظ أن عدد الجلسات المتزامنة غير مؤثر عند تعطيل المصادقة لعدم استخدام جلسات.",
+"Note that this setting only affects how CPU usage is *reported*, it does not change the actual CPU usage.": "لاحظ أن هذا الإعداد يؤثر فقط على طريقة *الإبلاغ* عن استخدام المعالج، ولا يغيّر الاستخدام الفعلي.",
+"Note that using disk storage *will* reduce performance, especially on systems with slow storage media (e.g., SD cards).": "لاحظ أن استخدام التخزين على القرص *سيقلّل* الأداء، خاصةً على الأنظمة ذات الوسائط البطيئة (مثل بطاقات SD).",
+"Note that you will need to configure new clients manually in dhcp.hosts before they can use the network when this feature is enabled.": "لاحظ أنك ستحتاج إلى ضبط العملاء الجدد يدويًا في dhcp.hosts قبل أن يتمكنوا من استخدام الشبكة عند تفعيل هذه الميزة.",
+"Number of NTP syncs to perform and average before updating the system time": "عدد مرات مزامنة NTP التي تُجرى ويُؤخذ متوسطها قبل تحديث وقت النظام",
+"Number of concurrent sessions allowed for the API. If the number of sessions exceeds this value, no new sessions will be allowed until the number of sessions drops due to session expiration or logout.": "عدد الجلسات المتزامنة المسموح بها لـ API. إذا تجاوز العدد هذه القيمة فلن تُسمح جلسات جديدة حتى ينخفض العدد بانتهاء الجلسات أو تسجيل الخروج.",
+"Number of days the automatically generated self-signed TLS/SSL certificate will be valid for.": "عدد الأيام التي تبقى فيها شهادة TLS/SSL الموقّعة ذاتيًا والمولّدة تلقائيًا صالحة.",
+"On which domain is the web interface served?": "على أي نطاق تُخدَّم واجهة الويب؟",
+"Only resolve unknown hostnames. Already existing hostnames are never refreshed, i.e., there will be no PTR queries made for clients where hostnames are known. This also means that known hostnames will not be updated once known.": "تحليل الأسماء غير المعروفة فقط. لا تُحدَّث الأسماء الموجودة مطلقًا، أي لا تُجرى استعلامات PTR للعملاء المعروفة أسماؤهم، وبالتالي لا تُحدَّث الأسماء المعروفة بعد تسجيلها.",
+"Path to the RTC device to update.": "مسار جهاز RTC المراد تحديثه.",
+"Path to the TLS (SSL) certificate file.": "مسار ملف شهادة TLS (SSL).",
+"Per host parameters for the DHCP server. This allows a machine with a particular hardware address to be always allocated the same hostname, IP address and lease time or to specify static DHCP leases": "معاملات لكل مضيف لخادم DHCP. تتيح تخصيص اسم المضيف وعنوان IP ومدة التأجير نفسها دائمًا لجهاز بعنوان عتاد معيّن، أو تحديد عقود DHCP ثابتة",
+"Pi-hole application password.": "كلمة مرور تطبيق Pi-hole.",
+"Pi-hole auto": "Pi-hole تلقائي",
+"Pi-hole day": "Pi-hole نهاري",
+"Pi-hole deep-midnight": "Pi-hole منتصف الليل العميق",
+"Pi-hole interface listening modes": "أوضاع استماع واجهة Pi-hole",
+"Pi-hole midnight": "Pi-hole منتصف الليل",
+"Pi-hole web interface and API password. When set to something different than \"********\", this property will compute the corresponding password hash to set webserver.api.pwhash": "كلمة مرور واجهة ويب Pi-hole وAPI. عند ضبطها على قيمة غير \"********\" سيحسب Pi-hole التجزئة المقابلة لضبط webserver.api.pwhash",
+"Pi-hole will not respond automatically on PTR requests to local interface addresses. Ensure pi.hole and/or hostname records exist elsewhere.": "لن يردّ Pi-hole تلقائيًا على طلبات PTR لعناوين الواجهة المحلية. تأكد من وجود سجلات pi.hole و/أو اسم المضيف في مكان آخر.",
+"Port used by the DNS server": "المنفذ الذي يستخدمه خادم DNS",
+"Ports to be used by the webserver.": "المنافذ التي سيستخدمها خادم الويب.",
+"Prefix where the web interface is served": "البادئة التي تُخدَّم عندها واجهة الويب",
+"Print config parsing details": "طباعة تفاصيل تحليل التهيئة",
+"Print debugging information about database actions. This prints performed SQL statements as well as some general information such as the time it took to store the queries and how many have been saved to the database.": "طباعة معلومات تصحيح عن عمليات قاعدة البيانات، بما فيها عبارات SQL المنفذة ومعلومات عامة مثل الزمن المستغرق لتخزين الاستعلامات وعدد ما حُفظ منها.",
+"Print debugging information about received EDNS(0) data.": "طباعة معلومات تصحيح عن بيانات EDNS(0) المستلمة.",
+"Print extensive query information (domains, types, replies, etc.). This has always been part of the legacy debug mode of pihole-FTL.": "طباعة معلومات موسّعة عن الاستعلامات (النطاقات والأنواع والردود وغيرها). كان هذا دائمًا جزءًا من وضع التصحيح القديم في pihole-FTL.",
+"Print flags of queries received by the DNS hooks. Only effective when DEBUG_QUERIES is enabled as well.": "طباعة أعلام الاستعلامات المستلمة عبر خطافات DNS. يعمل فقط عند تفعيل DEBUG_QUERIES أيضًا.",
+"Print information about ARP table processing: How long did parsing take, whether read MAC addresses are valid, and if the macvendor.db file exists.": "طباعة معلومات عن معالجة جدول ARP: زمن التحليل، وصلاحية عناوين MAC المقروءة، ووجود ملف macvendor.db.",
+"Print information about DNSSEC activity": "طباعة معلومات عن نشاط DNSSEC",
+"Print information about NTP synchronization": "طباعة معلومات عن مزامنة NTP",
+"Print information about garbage collection (GC): What is to be removed, how many have been removed and how long did GC take.": "طباعة معلومات عن جمع المهملات (GC): ما سيُزال، وكم أُزيل، وكم استغرق.",
+"Print information about netlink communication and parsing": "طباعة معلومات عن اتصال netlink وتحليله",
+"Print information about overTime memory operations, such as initializing or moving overTime slots.": "طباعة معلومات عن عمليات ذاكرة overTime مثل التهيئة ونقل الفتحات.",
+"Print information about shared memory buffers. Messages are either about creating or enlarging shmem objects or string injections.": "طباعة معلومات عن مخازن الذاكرة المشتركة: إنشاء كائنات shmem أو توسيعها أو حقن النصوص.",
+"Print information about shared memory locks. Messages will be generated when waiting, obtaining, and releasing a lock.": "طباعة معلومات عن أقفال الذاكرة المشتركة: عند الانتظار والحصول على القفل وتحريره.",
+"Print information about status changes for individual queries. This can be useful to identify unexpected unknown queries.": "طباعة معلومات عن تغيّر حالات الاستعلامات الفردية، وهي مفيدة لتحديد الاستعلامات المجهولة غير المتوقعة.",
+"Print timing information from various parts of FTL": "طباعة معلومات التوقيت من أجزاء مختلفة في FTL",
+"Prints a list of the detected interfaces on the startup of pihole-FTL. Also, prints whether these interfaces are IPv4 or IPv6 interfaces.": "طباعة قائمة الواجهات المكتشفة عند بدء pihole-FTL، مع بيان كونها IPv4 أو IPv6.",
+"Rate-limited queries are answered with a REFUSED reply and not further processed by FTL.": "تُجاب الاستعلامات المحدودة المعدل بالرد REFUSED ولا يعالجها FTL أكثر.",
+"Rate-limiting may be disabled altogether by setting both values to zero (this results in the same behavior as before FTL v5.7).": "يمكن تعطيل تحديد المعدل كليًا بضبط القيمتين على صفر (وهو السلوك السابق للإصدار FTL v5.7).",
+"Refuse all queries which arrive while the database is busy.": "رفض جميع الاستعلامات الواردة أثناء انشغال قاعدة البيانات.",
+"Reserved debug flag": "علم تصحيح محجوز",
+"Resolver settings": "إعدادات المحلِّل",
+"Respond with \"pi.hole\".": "الرد بـ \"pi.hole\".",
+"Reverse server (formerly called \"conditional forwarding\")": "الخادم العكسي (كان يُسمّى سابقًا «إعادة التوجيه الشرطي»)",
+"Server root on the host.": "جذر الخادم على المضيف.",
+"Session timeout in seconds.": "مهلة الجلسة بالثواني.",
+"Setting this number too high will have an adverse effect as not only more space is needed, but also lookup speed gets degraded in the 10,000+ range. dnsmasq may issue a warning when you go beyond 10,000+ cache entries.": "ضبط هذا الرقم عاليًا جدًا له أثر سلبي، إذ يلزم مساحة أكبر وتتراجع سرعة البحث فوق 10,000 مدخل. قد يصدر dnsmasq تحذيرًا عند تجاوز 10,000 مدخل.",
+"Should FTL act as network time protocol (NTP) server (IPv4)?": "هل يعمل FTL كخادم بروتوكول وقت الشبكة (NTP) على IPv4؟",
+"Should FTL act as network time protocol (NTP) server (IPv6)?": "هل يعمل FTL كخادم بروتوكول وقت الشبكة (NTP) على IPv6؟",
+"Should FTL analyze *only* A and AAAA queries?": "هل يحلّل FTL استعلامات A وAAAA *فقط*؟",
+"Should FTL analyze and show internally generated DNSSEC queries?": "هل يحلّل FTL استعلامات DNSSEC المولّدة داخليًا ويعرضها؟",
+"Should FTL analyze the local ARP cache? When disabled, client identification and the network table will stop working reliably.": "هل يحلّل FTL ذاكرة ARP المحلية؟ عند التعطيل يتوقف تمييز العملاء وجدول الشبكة عن العمل بشكل موثوق.",
+"Should FTL block queries?": "هل يحظر FTL الاستعلامات؟",
+"Should FTL create a temporary CLI password?": "هل ينشئ FTL كلمة مرور CLI مؤقتة؟",
+"Should FTL enable Write-Ahead Log (WAL) mode for the on-disk query database (configured via files.database)?": "هل يفعّل FTL وضع Write-Ahead Log (WAL) لقاعدة بيانات الاستعلامات على القرص (المحددة عبر files.database)؟",
+"Should FTL enrich blocked replies with EDNS0 information?": "هل يُثري FTL الردود المحظورة بمعلومات EDNS0؟",
+"Should FTL hide network connection errors?": "هل يخفي FTL أخطاء اتصال الشبكة؟",
+"Should FTL hide queries made by localhost?": "هل يخفي FTL الاستعلامات الصادرة من localhost؟",
+"Should FTL hide warnings coming from dnsmasq?": "هل يخفي FTL التحذيرات القادمة من dnsmasq؟",
+"Should FTL load additional dnsmasq configuration files from /etc/dnsmasq.d/?": "هل يحمّل FTL ملفات تهيئة dnsmasq الإضافية من /etc/dnsmasq.d/؟",
+"Should FTL load information from the database on startup to be aware of the most recent history?": "هل يحمّل FTL المعلومات من قاعدة البيانات عند البدء ليطّلع على أحدث سجل؟",
+"Should FTL normalize reported CPU usage?": "هل يُطبّع FTL استخدام المعالج المُبلَّغ عنه؟",
+"Should FTL prettify the API output (add extra spaces, newlines and indentation)?": "هل ينسّق FTL مخرجات API (مسافات وأسطر جديدة وإزاحة)؟",
+"Should FTL translate its own stack addresses into code lines during the bug backtrace? This improves the analysis of crashed significantly. It is recommended to leave the option enabled.": "هل يترجم FTL عناوين المكدس الخاصة به إلى أسطر شيفرة أثناء تتبّع الأعطال؟ يحسّن ذلك تحليل الأعطال كثيرًا ويوصى بإبقائه مفعّلًا.",
+"Should FTL try to resolve IPv4 addresses to hostnames?": "هل يحاول FTL تحليل عناوين IPv4 إلى أسماء مضيفين؟",
+"Should FTL try to resolve IPv6 addresses to hostnames?": "هل يحاول FTL تحليل عناوين IPv6 إلى أسماء مضيفين؟",
+"Should FTL try to synchronize the system time with an upstream NTP server?": "هل يحاول FTL مزامنة وقت النظام مع خادم NTP؟",
+"Should FTL update a real-time clock (RTC) if available?": "هل يحدّث FTL ساعة الوقت الحقيقي (RTC) إن وُجدت؟",
+"Should Pi-hole always reply with NODATA to all queries to zone resolver.arpa to prevent devices from bypassing Pi-hole using Discovery of Designated Resolvers?": "هل يرد Pi-hole دائمًا بـ NODATA على كل الاستعلامات عن النطاق resolver.arpa لمنع الأجهزة من تجاوز Pi-hole عبر اكتشاف المحلّلات المعيّنة؟",
+"Should Pi-hole always reply with NXDOMAIN to A and AAAA queries of mask.icloud.com and mask-h2.icloud.com to disable Apple's iCloud Private Relay to prevent Apple devices from bypassing Pi-hole?": "هل يرد Pi-hole دائمًا بـ NXDOMAIN على استعلامات A وAAAA الخاصة بـ mask.icloud.com وmask-h2.icloud.com لتعطيل iCloud Private Relay ومنع أجهزة Apple من تجاوز Pi-hole؟",
+"Should Pi-hole always reply with NXDOMAIN to A and AAAA queries of use-application-dns.net to disable Firefox automatic DNS-over-HTTP?": "هل يرد Pi-hole دائمًا بـ NXDOMAIN على استعلامات A وAAAA الخاصة بـ use-application-dns.net لتعطيل DNS-over-HTTPS التلقائي في Firefox؟",
+"Should Pi-hole backup and restore sessions from the database?": "هل ينسخ Pi-hole الجلسات احتياطيًا ويستعيدها من قاعدة البيانات؟",
+"Should Pi-hole make an attempt to also satisfy IPv6 address requests (be aware that IPv6 works a whole lot different than IPv4)": "هل يحاول Pi-hole تلبية طلبات عناوين IPv6 أيضًا (علمًا أن IPv6 يعمل بشكل مختلف كثيرًا عن IPv4)",
+"Should all reverse lookups for private IP ranges (i.e., 192.168.x.y, etc) which are not found in /etc/hosts or the DHCP leases file be answered with \"no such domain\" rather than being forwarded upstream?": "هل تُجاب كل الاستعلامات العكسية لنطاقات IP الخاصة (مثل 192.168.x.y) غير الموجودة في /etc/hosts أو ملف عقود DHCP بـ «لا يوجد نطاق كهذا» بدل إعادة توجيهها للأعلى؟",
+"Should application password API sessions be allowed to modify config settings?": "هل يُسمح لجلسات API بكلمة مرور التطبيق بتعديل إعدادات التهيئة؟",
+"Should the RTC be set to UTC?": "هل تُضبط RTC على UTC؟",
+"Should the web interface use the boxed layout?": "هل تستخدم واجهة الويب التخطيط المحصور؟",
+"Should the web server serve all files in webserver.paths.webroot directory?": "هل يخدم خادم الويب جميع الملفات في مجلد webserver.paths.webroot؟",
+"Some devices may enforce shorter validity ranges. Note that defining a lower validity range may require you to accept the self-signed certificate more often in your browser.": "قد تفرض بعض الأجهزة نطاقات صلاحية أقصر. لاحظ أن تقليل مدة الصلاحية قد يتطلب قبول الشهادة الموقّعة ذاتيًا في المتصفح بشكل متكرر.",
+"Star Trek LCARS": "Star Trek LCARS",
+"Start address of the DHCP address pool": "عنوان بداية نطاق عناوين DHCP",
+"Sub-directory of the root containing the web interface": "المجلد الفرعي من الجذر الذي يحتوي واجهة الويب",
+"Temporary flag that may print additional information. This debug flag is meant to be used whenever needed for temporary investigations. The logged content may change without further notice at any time.": "علم مؤقت قد يطبع معلومات إضافية، ويُستخدم عند الحاجة لتحقيقات مؤقتة. قد يتغير المحتوى المسجّل في أي وقت دون إشعار.",
+"The *.pem file can be created using `cp server.crt server.pem && cat server.key >> server.pem` if you have these files instead": "يمكن إنشاء ملف *.pem بالأمر `cp server.crt server.pem && cat server.key >> server.pem` إن كانت لديك هذه الملفات",
+"The DNS domain used by your Pi-hole.": "نطاق DNS الذي يستخدمه Pi-hole.",
+"The database containing MAC -> Vendor information for the network table": "قاعدة البيانات التي تحتوي على ربط MAC بالمصنّع لجدول الشبكة",
+"The headers are added to all responses, including those for the API.": "تُضاف الترويسات إلى جميع الردود، بما فيها ردود API.",
+"The latter four headers are set as expected by https://securityheaders.io": "الترويسات الأربع الأخيرة مضبوطة كما يتوقع securityheaders.io",
+"The lease time can be in seconds, or minutes (e.g., \"45m\") or hours (e.g., \"1h\") or days (like \"2d\") or even weeks (\"1w\"). You may also use \"infinite\" as string but be aware of the drawbacks": "يمكن أن تكون مدة التأجير بالثواني، أو بالدقائق (مثل \"45m\")، أو بالساعات (مثل \"1h\")، أو بالأيام (مثل \"2d\")، أو حتى بالأسابيع (\"1w\"). ويمكنك استخدام \"infinite\" لكن انتبه لعيوبه",
+"The location of FTL's log file": "موقع ملف سجل FTL",
+"The location of FTL's long-term database": "موقع قاعدة بيانات FTL طويلة الأمد",
+"The location of FTL's short-term temporary database (only used when database.forceDisk is true)": "موقع قاعدة بيانات FTL المؤقتة قصيرة الأمد (تُستخدم فقط عندما يكون database.forceDisk مفعّلًا)",
+"The location of Pi-hole's gravity database": "موقع قاعدة بيانات Gravity لـ Pi-hole",
+"The log file used by the embedded dnsmasq DNS server": "ملف السجل الذي يستخدمه خادم DNS المدمج dnsmasq",
+"The log file used by the webserver": "ملف السجل الذي يستخدمه خادم الويب",
+"The prefix should start with a slash. If you don't use a prefix, leave this field empty. Setting this field to an incorrect value may result in the web interface not being accessible.": "يجب أن تبدأ البادئة بشرطة مائلة. إذا لم تستخدم بادئة فاترك الحقل فارغًا. قد يؤدي ضبط قيمة خاطئة إلى تعذّر الوصول إلى واجهة الويب.",
+"The range of the nice value varies across UNIX systems. On modern Linux, the range is -20 (high priority = not very nice to other processes) to +19 (low priority).": "يختلف نطاق قيمة nice بين أنظمة UNIX. في Linux الحديث يمتد من -20 (أولوية عالية = غير لطيف مع العمليات الأخرى) إلى +19 (أولوية منخفضة).",
+"The total number of threads you see may be lower than the configured value as threads are only created when needed due to incoming connections.": "قد يكون إجمالي الخيوط الذي تراه أقل من القيمة المضبوطة لأن الخيوط تُنشأ عند الحاجة فقط بسبب الاتصالات الواردة.",
+"The value 0 means the number of threads is 50 (as per default settings of CivetWeb) for backwards-compatible behavior.": "القيمة 0 تعني أن عدد الخيوط 50 (الافتراضي في CivetWeb) للتوافق مع الإصدارات السابقة.",
+"Theme used by the Pi-hole web interface": "المظهر المستخدم في واجهة ويب Pi-hole",
+"This can provide hostnames for devices that do not have a hostname or have multiple IP addresses (e.g. IPv4 and IPv6).": "يمكن أن يوفّر هذا أسماء مضيفين للأجهزة التي لا تملك اسمًا أو التي لها عدة عناوين IP (مثل IPv4 وIPv6).",
+"This check can be disabled with this setting.": "يمكن تعطيل هذا الفحص بهذا الإعداد.",
+"This follows the recommendation on https://developer.apple.com/support/prepare-your-network-for-icloud-private-relay": "يتبع هذا توصية https://developer.apple.com/support/prepare-your-network-for-icloud-private-relay",
+"This follows the recommendation on https://support.mozilla.org/en-US/kb/configuring-networks-disable-dns-over-https": "يتبع هذا توصية https://support.mozilla.org/en-US/kb/configuring-networks-disable-dns-over-https",
+"This is based on recommendations at the end of RFC 9462, section 4.": "يعتمد هذا على التوصيات في نهاية RFC 9462، القسم 4.",
+"This is dnsmasq's --cache-rr option, which allows you to define which DNS record types should be cached by PiHole. This option can take a comma-separated list of RR-types as input. The default value ANY caches all record types.": "هذا هو خيار --cache-rr في dnsmasq، ويحدد أنواع سجلات DNS التي يخزنها PiHole مؤقتًا. يقبل قائمة أنواع RR مفصولة بفواصل. القيمة الافتراضية ANY تخزّن كل الأنواع.",
+"This is useful if you want to keep your sessions after a restart of the web interface.": "مفيد إن أردت الاحتفاظ بجلساتك بعد إعادة تشغيل واجهة الويب.",
+"This option should only be disabled when addr2line is known to not be working correctly on the machine because, in this case, the malfunctioning addr2line can prevent from generating any backtrace at all.": "ينبغي تعطيل هذا الخيار فقط عندما يُعرف أن addr2line لا يعمل بشكل صحيح على الجهاز، لأنه قد يمنع في هذه الحالة توليد أي تتبّع للأعطال.",
+"This setting accepts both IP addresses (IPv4 and IPv6) as well as hostnames.": "يقبل هذا الإعداد عناوين IP (IPv4 وIPv6) وكذلك أسماء المضيفين.",
+"This setting can be overwritten at run-time using the parameter N. Setting this to 0 will always send all clients. Be aware that this may be challenging for the GUI if you have many (think > 1.000 clients) in your network": "يمكن استبدال هذا الإعداد وقت التشغيل بالمعامل N. ضبطه على 0 يرسل دائمًا جميع العملاء. لاحظ أن ذلك قد يكون ثقيلًا على الواجهة إن كان لديك عملاء كثيرون (أكثر من 1000).",
+"This setting can be used to use a fixed, rather than the dynamically obtained, address when Pi-hole responds in the following cases:": "يمكن استخدام هذا الإعداد لاستخدام عنوان ثابت بدل المُكتسب ديناميكيًا عندما يرد Pi-hole في الحالات التالية:",
+"This setting can be used to use a fixed, rather than the dynamically obtained, address when Pi-hole responds to the following names:": "يمكن استخدام هذا الإعداد لاستخدام عنوان ثابت بدل المُكتسب ديناميكيًا عندما يرد Pi-hole على الأسماء التالية:",
+"Up to how many clients should be returned in the activity graph endpoint (/api/history/clients)?": "أقصى عدد من العملاء يُعاد في نقطة نهاية مخطط النشاط (/api/history/clients)؟",
+"Upstream DNS Servers to be used by Pi-hole. If this is not set, Pi-hole will not resolve any non-local queries.": "خوادم DNS (Upstream) التي يستخدمها Pi-hole. إن لم تُضبط فلن يحلّل Pi-hole أي استعلامات غير محلية.",
+"Use a specific IPv4 address for the Pi-hole host? By default, FTL determines the address of the interface a query arrived on and uses this address for replying to A queries with the most suitable address for the requesting client.": "هل تستخدم عنوان IPv4 محددًا لمضيف Pi-hole؟ افتراضيًا يحدد FTL عنوان الواجهة التي وصل عليها الاستعلام ويستخدمه للرد على استعلامات A بأنسب عنوان للعميل الطالب.",
+"Use a specific IPv4 address in IP blocking mode? By default, FTL determines the address of the interface a query arrived on and uses this address for replying to A queries with the most suitable address for the requesting client.": "هل تستخدم عنوان IPv4 محددًا في وضع حظر IP؟ افتراضيًا يحدد FTL عنوان الواجهة التي وصل عليها الاستعلام ويستخدمه للرد على استعلامات A بأنسب عنوان للعميل الطالب.",
+"Use a specific IPv6 address for the Pi-hole host? See description for the IPv4 variant above for further details.": "هل تستخدم عنوان IPv6 محددًا لمضيف Pi-hole؟ راجع وصف نسخة IPv4 أعلاه لمزيد من التفاصيل.",
+"Use a specific IPv6 address in IP blocking mode? See description for the IPv4 variant above for further details.": "هل تستخدم عنوان IPv6 محددًا في وضع حظر IP؟ راجع وصف نسخة IPv4 أعلاه لمزيد من التفاصيل.",
+"Use this option to control deep CNAME inspection. Disabling it might be beneficial for very low-end devices": "استخدم هذا الخيار للتحكم في الفحص العميق لـ CNAME. قد يفيد تعطيله على الأجهزة منخفضة الإمكانات جدًا",
+"Use this option with extra care.": "استخدم هذا الخيار بحذر شديد.",
+"Using privacy levels you can specify which level of detail you want to see in your Pi-hole statistics. Changing this setting will trigger a restart of FTL": "باستخدام مستويات الخصوصية يمكنك تحديد مستوى التفاصيل الذي تريد رؤيته في إحصاءات Pi-hole. سيؤدي تغيير هذا الإعداد إلى إعادة تشغيل FTL",
+"Valid DNS record types in the following form: <rrtype>[,<rrtype>...]": "أنواع سجلات DNS الصالحة بالصيغة: <rrtype>[,<rrtype>...]",
+"Validate DNS replies using DNSSEC?": "التحقق من ردود DNS باستخدام DNSSEC؟",
+"Warning: This is an advanced setting and should only be used with care.": "تحذير: هذا إعداد متقدم ويجب استخدامه بحذر.",
+"Webserver and API settings": "إعدادات خادم الويب وAPI",
+"Which temperature unit should be used for temperatures processed by FTL?": "أي وحدة حرارة يستخدمها FTL للقيم الحرارية التي يعالجها؟",
+"Which upper temperature limit should be used by Pi-hole? Temperatures above this limit will be shown as \"hot\". The number specified here is in the unit defined below": "ما الحد الأعلى للحرارة الذي يستخدمه Pi-hole؟ تُعرض الحرارة فوق هذا الحد بوصفها «ساخنة». الرقم هنا بالوحدة المحددة أدناه",
+"With this option, you can change how (and if) hourly PTR requests are made to check for changes in client and upstream server hostnames.": "يتيح لك هذا الخيار تغيير كيفية (وإمكانية) إرسال طلبات PTR الدورية للتحقق من تغيّر أسماء العملاء والخوادم الأعلى.",
+"You can disable setting a domain by setting this option to an empty string.": "يمكنك تعطيل ضبط النطاق بجعل هذا الخيار نصًا فارغًا.",
+"You can revoke the app password at any time. If you revoke the app password, be sure to generate a new one and update your app with the new password.": "يمكنك إلغاء كلمة مرور التطبيق في أي وقت. وعند إلغائها احرص على إنشاء كلمة جديدة وتحديث تطبيقك بها.",
+"a valid interface name": "اسم واجهة صالح",
+"any writable file": "أي ملف قابل للكتابة",
+"true or false": "true أو false"
+});
   /* Dynamic patterns: [regex source, replacement with $1.. captures]. Numbers stay as-is (Latin digits). */
   var P = [
     ["^Showing (\\S+) to (\\S+) of (\\S+) entries(?: \\(filtered from (\\S+) total entries\\))?$", function (m) { return "عرض " + m[1] + " إلى " + m[2] + " من " + m[3] + " سجل" + (m[4] ? " (مُصفّى من إجمالي " + m[4] + ")" : ""); }],
@@ -353,8 +639,211 @@
   P.push(["^127\\.0\\.0\\.1 \\(localhost\\)$", "$&"]);
   Object.assign(E, {", last restart was on": "، آخر إعادة تشغيل بتاريخ", "The": "الـ", "unique": "فريد", "slower but necessary if you want to obtain queries older than 24 hours. This option disables live update.": "أبطأ لكنه ضروري إن أردت الحصول على استعلامات أقدم من 24 ساعة. يعطّل هذا الخيار التحديث المباشر."});
   P.push(["^\\u2066[\\d.]+ \\w+ \\/ [\\d.]+ \\w+\\u2069$", "$&"]);
+
+  Object.assign(E, {"All Settings": "كل الإعدادات", "DHCP server": "خادم DHCP", "DNS server": "خادم DNS", "Database": "قاعدة البيانات", "Debug": "التصحيح", "File locations": "مواقع الملفات", "Miscellaneous": "متنوع", "Network Time Sync": "مزامنة الوقت", "Resolver": "المحلِّل", "Webserver and API": "خادم الويب وAPI",
+    "DHCP server settings (": "إعدادات خادم DHCP (", "DNS server settings (": "إعدادات خادم DNS (", "Database settings (": "إعدادات قاعدة البيانات (", "Debug settings (": "إعدادات التصحيح (", "File locations (": "مواقع الملفات (", "Miscellaneous settings (": "إعدادات متنوعة (", "Network Time Sync settings (": "إعدادات مزامنة الوقت (", "Resolver settings (": "إعدادات المحلِّل (", "Webserver and API settings (": "إعدادات خادم الويب وAPI (",
+    "(default)": "(افتراضي)", "(integer)": "(عدد صحيح)", "(string)": "(نص)", "(unsigned integer)": "(عدد صحيح غير سالب)", "(unsigned 16bit integer)": "(عدد صحيح غير سالب 16 بت)", "empty": "فارغ"});
+  P.push(["^Allowed value: (.+)$", function (m) { return "القيمة المسموحة: " + (dict[m[1]] || m[1]); }]);
+  P.push(["^Default Value: (.*)$", function (m) { return "القيمة الافتراضية: " + (dict[m[1]] || m[1]); }]);
+  P.push(["^Example (\\d): (.*)$", "مثال $1: $2"]);
+  P.push(["^Example: (.*)$", "مثال: $1"]);
+  P.push(["^Forwarded, reply from (.*)$", "مُعاد توجيهه، الرد من $1"]);
+  // identity (data / code tokens that must stay as they are): config keys, ENUM codes, theme ids, timings, literal examples
+  P.push(["^(?:[A-Z][A-Z0-9_.]{1,}|[a-zA-Z_]+(?:\\.[\\w-]+)+|default-[a-z]+|high-contrast(?:-dark)?|lcars|[\\d.,]+ ?(?:ms|s|µs)|- [\\S ]+)$", "$&"]);
   P = P.filter(function (p) { return p[1] !== null; });
   /* drop empty/placeholder translations */
   Object.keys(E).forEach(function (k) { if (!E[k]) delete E[k]; });
   g.SOC_AR = { exact: E, patterns: P };
 })(window);
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Arabic (Libya, Latin digits) locale for moment.js, bundled locally (no CDN). Source: moment@2.31.0/locale/ar-ly.js,
+   MIT License, (c) JS Foundation and other contributors. Activated only in Arabic mode and only when moment is loaded.
+   ------------------------------------------------------------------------------------------------------------- */
+(function () {
+  if (!window.moment || !window.SOC || window.SOC.lang !== "ar") return;
+//! moment.js locale configuration
+//! locale : Arabic (Libya) [ar-ly]
+//! author : Ali Hmer: https://github.com/kikoanis
+
+  ;(function (global, factory) {
+   typeof exports === 'object' && typeof module !== 'undefined'
+       && typeof require === 'function' ? factory(require('../moment')) :
+   typeof define === 'function' && define.amd ? define(['../moment'], factory) :
+   factory(global.moment)
+}(window, (function (moment) { 'use strict';
+
+    //! moment.js locale configuration
+
+    var symbolMap = {
+            1: '1',
+            2: '2',
+            3: '3',
+            4: '4',
+            5: '5',
+            6: '6',
+            7: '7',
+            8: '8',
+            9: '9',
+            0: '0',
+        },
+        pluralForm = function (n) {
+            return n === 0
+                ? 0
+                : n === 1
+                  ? 1
+                  : n === 2
+                    ? 2
+                    : n % 100 >= 3 && n % 100 <= 10
+                      ? 3
+                      : n % 100 >= 11
+                        ? 4
+                        : 5;
+        },
+        plurals = {
+            s: [
+                'أقل من ثانية',
+                'ثانية واحدة',
+                ['ثانيتان', 'ثانيتين'],
+                '%d ثوان',
+                '%d ثانية',
+                '%d ثانية',
+            ],
+            m: [
+                'أقل من دقيقة',
+                'دقيقة واحدة',
+                ['دقيقتان', 'دقيقتين'],
+                '%d دقائق',
+                '%d دقيقة',
+                '%d دقيقة',
+            ],
+            h: [
+                'أقل من ساعة',
+                'ساعة واحدة',
+                ['ساعتان', 'ساعتين'],
+                '%d ساعات',
+                '%d ساعة',
+                '%d ساعة',
+            ],
+            d: [
+                'أقل من يوم',
+                'يوم واحد',
+                ['يومان', 'يومين'],
+                '%d أيام',
+                '%d يومًا',
+                '%d يوم',
+            ],
+            M: [
+                'أقل من شهر',
+                'شهر واحد',
+                ['شهران', 'شهرين'],
+                '%d أشهر',
+                '%d شهرا',
+                '%d شهر',
+            ],
+            y: [
+                'أقل من عام',
+                'عام واحد',
+                ['عامان', 'عامين'],
+                '%d أعوام',
+                '%d عامًا',
+                '%d عام',
+            ],
+        },
+        pluralize = function (u) {
+            return function (number, withoutSuffix, string, isFuture) {
+                var f = pluralForm(number),
+                    str = plurals[u][pluralForm(number)];
+                if (f === 2) {
+                    str = str[withoutSuffix ? 0 : 1];
+                }
+                return str.replace(/%d/i, number);
+            };
+        },
+        months = [
+            'يناير',
+            'فبراير',
+            'مارس',
+            'أبريل',
+            'مايو',
+            'يونيو',
+            'يوليو',
+            'أغسطس',
+            'سبتمبر',
+            'أكتوبر',
+            'نوفمبر',
+            'ديسمبر',
+        ];
+
+    var arLy = moment.defineLocale('ar-ly', {
+        months: months,
+        monthsShort: months,
+        weekdays: 'الأحد_الإثنين_الثلاثاء_الأربعاء_الخميس_الجمعة_السبت'.split('_'),
+        weekdaysShort: 'أحد_إثنين_ثلاثاء_أربعاء_خميس_جمعة_سبت'.split('_'),
+        weekdaysMin: 'ح_ن_ث_ر_خ_ج_س'.split('_'),
+        weekdaysParseExact: true,
+        longDateFormat: {
+            LT: 'HH:mm',
+            LTS: 'HH:mm:ss',
+            L: 'D/\u200FM/\u200FYYYY',
+            LL: 'D MMMM YYYY',
+            LLL: 'D MMMM YYYY HH:mm',
+            LLLL: 'dddd D MMMM YYYY HH:mm',
+        },
+        meridiemParse: /ص|م/,
+        isPM: function (input) {
+            return 'م' === input;
+        },
+        meridiem: function (hour, minute, isLower) {
+            if (hour < 12) {
+                return 'ص';
+            } else {
+                return 'م';
+            }
+        },
+        calendar: {
+            sameDay: '[اليوم عند الساعة] LT',
+            nextDay: '[غدًا عند الساعة] LT',
+            nextWeek: 'dddd [عند الساعة] LT',
+            lastDay: '[أمس عند الساعة] LT',
+            lastWeek: 'dddd [عند الساعة] LT',
+            sameElse: 'L',
+        },
+        relativeTime: {
+            future: 'بعد %s',
+            past: 'منذ %s',
+            s: pluralize('s'),
+            ss: pluralize('s'),
+            m: pluralize('m'),
+            mm: pluralize('m'),
+            h: pluralize('h'),
+            hh: pluralize('h'),
+            d: pluralize('d'),
+            dd: pluralize('d'),
+            M: pluralize('M'),
+            MM: pluralize('M'),
+            y: pluralize('y'),
+            yy: pluralize('y'),
+        },
+        preparse: function (string) {
+            return string.replace(/،/g, ',');
+        },
+        postformat: function (string) {
+            return string
+                .replace(/\d/g, function (match) {
+                    return symbolMap[match];
+                })
+                .replace(/,/g, '،');
+        },
+        week: {
+            dow: 6, // Saturday is the first day of the week.
+            doy: 12, // The week that contains Jan 12th is the first week of the year.
+        },
+    });
+
+    return arLy;
+
+})));
+
+  try { window.moment.locale("ar-ly"); } catch (e) { /* keep default locale */ }
+})();
