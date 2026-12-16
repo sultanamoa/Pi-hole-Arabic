@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1 — 2026-12-16
+
+- New lion logo (owned by sultanamoa, all rights reserved; excluded from EUPL-1.2) in the UI, login page, favicons and README.
+- Screenshots refreshed (test environment, synthetic data).
+- Documentation: maintainer section; simplified update note.
+
 ## v1.0.0 — 2026-12-16
 
 First public release.

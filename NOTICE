@@ -7,6 +7,8 @@ Pi-hole is a trademark of Pi-hole LLC.
   The files in patches/ are modified versions of Pi-hole web interface files and remain under the EUPL-1.2 (see LICENSE).
 - IBM Plex Sans and IBM Plex Sans Arabic (soc/fonts/): Copyright (c) IBM Corp., licensed under the SIL Open Font License 1.1
   (license texts included next to the fonts).
-- The lion logo (soc/img/lion.svg and the favicons derived from it) is an original work of this project.
+- The lion logo (soc/img/lion.svg and the favicons derived from it) is owned by sultanamoa. All rights reserved.
+  It is NOT licensed under EUPL-1.2 and may not be reused, modified or redistributed outside this
+  project without the owner's written permission.
 - Font Awesome, Bootstrap, AdminLTE, jQuery, DataTables, Chart.js etc. are loaded from the Pi-hole installation itself and are
   not redistributed here.

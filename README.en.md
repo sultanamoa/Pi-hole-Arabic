@@ -51,7 +51,6 @@ Options:
 
 ```bash
 sudo bash install.sh --dry-run         # preview, change nothing
-sudo bash install.sh --remove-donate   # optional: remove donate links (default: kept, to support upstream)
 ```
 
 **Docker:** copy the repo into the container and run the installer as root:
@@ -79,7 +78,7 @@ Restores the original Pi-hole files from the backups.
 sudo bash update.sh
 ```
 
-It re-applies the overlay if the new version is supported and keeps your `--remove-donate` choice.
+It re-applies the interface if the new version is supported.
 
 ## Backups
 
@@ -97,9 +96,13 @@ Translation is **not 100%**: setting descriptions provided by the Pi-hole API an
 - A Pi-hole update resets the files; run `update.sh`.
 - Unsupported versions are refused.
 
+## Maintainer
+
+Maintained by [sultanamoa](https://github.com/sultanamoa), developed with the assistance of AI tools.
+
 ## License and notices
 
 - **EUPL-1.2** (same as the Pi-hole web interface); upstream copyright retained (see [NOTICE](NOTICE)).
 - IBM Plex fonts: SIL OFL-1.1.
-- The lion logo is an original work of this project.
+- The lion logo (`soc/img/lion.svg` and the favicons derived from it) is owned by sultanamoa, all rights reserved. It is **excluded** from the EUPL-1.2 licence and may not be reused outside this project without permission.
 - Unofficial project; Pi-hole® is a trademark of Pi-hole LLC.
