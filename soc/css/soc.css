@@ -655,3 +655,10 @@ html.soc .soc-theme-list .dropdown-header { color: var(--text-muted); font-size:
 html.soc .soc-theme-default { margin-inline-start: auto; font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); border-radius: 10px; padding: 1px 6px; }
 html.soc .soc-floating-nav { display: flex; gap: 8px; margin: 0; list-style: none; padding: 0; }
 html.soc .soc-floating-nav .dropdown-menu { top: 42px; }
+
+/* ===== v9: live log viewer — fixed responsive height, internal scroll, LTR ===== */
+html.soc body.page-taillog pre#output { height: clamp(280px, calc(100vh - 250px), 1600px); max-height: none; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; direction: ltr; text-align: left; unicode-bidi: isolate; scroll-behavior: auto; contain: content; }
+html.soc .soc-log-tools { display: inline-flex; gap: 6px; margin-inline-end: 10px; vertical-align: middle; }
+html.soc .soc-log-btn { display: inline-flex; align-items: center; gap: 6px; }
+html.soc .soc-log-latest.soc-log-has-new { border-color: var(--primary) !important; color: var(--primary-text) !important; }
+@media (max-width: 767px) { html.soc body.page-taillog pre#output { height: calc(100vh - 230px); min-height: 240px; } html.soc .soc-log-tools { display: flex; margin: 6px 0; } html.soc .soc-log-btn span { display: none; } }
