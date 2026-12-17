@@ -662,3 +662,18 @@ html.soc .soc-log-tools { display: inline-flex; gap: 6px; margin-inline-end: 10p
 html.soc .soc-log-btn { display: inline-flex; align-items: center; gap: 6px; }
 html.soc .soc-log-latest.soc-log-has-new { border-color: var(--primary) !important; color: var(--primary-text) !important; }
 @media (max-width: 767px) { html.soc body.page-taillog pre#output { height: calc(100vh - 230px); min-height: 240px; } html.soc .soc-log-tools { display: flex; margin: 6px 0; } html.soc .soc-log-btn span { display: none; } }
+
+/* ===== v9.1: live logs fill the viewport (Elastic-style log stream) ===== */
+html.soc body.page-taillog .content { padding: 10px 12px 0; }
+html.soc body.page-taillog .content > .row, html.soc body.page-taillog .box-body > .row { margin: 0; }
+html.soc body.page-taillog .content > .row > [class*="col-"], html.soc body.page-taillog .box-body > .row > [class*="col-"] { padding: 0; }
+html.soc body.page-taillog .box { margin: 0; border-radius: var(--radius-lg); overflow: hidden; }
+html.soc body.page-taillog .box-header { padding: 8px 12px; }
+html.soc body.page-taillog .box-body { padding: 0; }
+html.soc body.page-taillog pre#output { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 6px 0; height: calc(100vh - 190px); min-height: 240px; font-size: 12px; line-height: 1.5; background: var(--input); }
+html.soc body.page-taillog pre#output > * { display: block; padding: 0 14px; }
+html.soc body.page-taillog pre#output > *:hover { background: var(--hover); }
+html.soc body.page-taillog pre#output > hr { margin: 4px 0; border-color: var(--primary); opacity: .5; }
+html.soc body.page-taillog .main-footer { margin-top: 0; }
+html.soc body.page-taillog .content-wrapper { min-height: 0 !important; }
+html.soc body.page-taillog pre#output { align-content: start; align-items: start; }
