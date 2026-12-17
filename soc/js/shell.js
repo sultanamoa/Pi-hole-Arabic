@@ -113,3 +113,28 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* v9.1: size the live log viewer to the remaining viewport height (down to the footer); refit on resize / sidebar toggle. */
+(function () {
+  "use strict";
+  function start() {
+    if (!document.body.classList.contains("page-taillog")) return;
+    var out = document.getElementById("output"); if (!out) return;
+    var queued = false;
+    function fit() {
+      queued = false;
+      var top = out.getBoundingClientRect().top + window.scrollY;
+      var footer = document.querySelector(".main-footer");
+      var fh = footer ? footer.offsetHeight : 0;
+      var h = Math.max(240, Math.floor(window.innerHeight - top - fh - 12));
+      out.style.height = h + "px";
+    }
+    function refit() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
+    window.addEventListener("resize", refit, { passive: true });
+    document.addEventListener("transitionend", function (e) { if (e.target && (e.target.classList.contains("content-wrapper") || e.target.classList.contains("main-sidebar"))) refit(); });
+    if (window.ResizeObserver) { var hdr = document.querySelector(".page-taillog .box-header"); var ro = new ResizeObserver(refit); if (hdr) ro.observe(hdr); var ft = document.querySelector(".main-footer"); if (ft) ro.observe(ft); var cw = document.querySelector(".content-wrapper"); if (cw) ro.observe(cw); }
+    if (window.jQuery) window.jQuery(document).on("expanded.pushMenu collapsed.pushMenu", function () { setTimeout(refit, 320); });
+    fit(); window.addEventListener("load", refit); setTimeout(refit, 600);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
