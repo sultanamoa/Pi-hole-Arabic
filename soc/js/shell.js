@@ -62,3 +62,54 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
+
+/* v9: Live log viewer (taillog): auto-scroll pause/resume, jump to latest, bounded DOM. */
+(function () {
+  "use strict";
+  var MAX_LINES = 2000;               // keep the browser light (upstream keeps up to 5000)
+  function start() {
+    if (!document.body.classList.contains("page-taillog")) return;
+    var out = document.getElementById("output");
+    var bar = document.querySelector(".box-header .pull-right");
+    if (!out || !bar) return;
+    var ar = (document.documentElement.lang || "").indexOf("ar") === 0;
+    var T = ar ? { pause: "إيقاف التمرير التلقائي", resume: "استئناف التمرير التلقائي", latest: "الانتقال إلى أحدث سجل" }
+               : { pause: "Pause auto-scroll", resume: "Resume auto-scroll", latest: "Jump to latest" };
+    var paused = false;
+    function setAuto(v) { try { gAutoScrolling = v; } catch (e) { /* upstream global missing */ } }  // eslint-disable-line no-undef
+    function atBottom() { return out.scrollHeight - out.clientHeight - out.scrollTop <= 8; }
+    function btn(cls, icon) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-default soc-log-btn " + cls; b.setAttribute("data-no-i18n", "");
+      var i = document.createElement("i"); i.className = "fa-solid fa-fw " + icon; i.setAttribute("aria-hidden", "true");
+      var s = document.createElement("span"); b.appendChild(i); b.appendChild(s); return b;
+    }
+    var pb = btn("soc-log-pause", "fa-pause"), jb = btn("soc-log-latest", "fa-angles-down");
+    jb.lastChild.textContent = T.latest; jb.setAttribute("aria-label", T.latest);
+    function render() {
+      pb.firstChild.className = "fa-solid fa-fw " + (paused ? "fa-play" : "fa-pause");
+      pb.lastChild.textContent = paused ? T.resume : T.pause;
+      pb.setAttribute("aria-pressed", paused ? "true" : "false"); pb.setAttribute("aria-label", pb.lastChild.textContent);
+      jb.classList.toggle("soc-log-has-new", !atBottom());
+    }
+    function toBottom() { out.scrollTop = out.scrollHeight; }
+    pb.addEventListener("click", function () {
+      paused = !paused; setAuto(!paused && atBottom());
+      if (!paused) { toBottom(); setAuto(true); }
+      render();
+    });
+    jb.addEventListener("click", function () { paused = false; toBottom(); setAuto(true); render(); });
+    // runs after upstream's scroll handler: scrolling up pauses following, reaching the bottom resumes (unless paused by the button)
+    out.addEventListener("scroll", function () { setAuto(!paused && atBottom()); render(); }, { passive: true });
+    // bound the number of rendered lines and keep the indicator fresh
+    new MutationObserver(function () {
+      var extra = out.children.length - MAX_LINES;
+      if (extra > 0) { var keepBottom = atBottom(); while (extra-- > 0) out.removeChild(out.firstElementChild); if (keepBottom && !paused) toBottom(); }
+      if (paused) setAuto(false);
+      render();
+    }).observe(out, { childList: true });
+    var wrap = document.createElement("span"); wrap.className = "soc-log-tools"; wrap.appendChild(pb); wrap.appendChild(jb);
+    bar.insertBefore(wrap, bar.firstChild);
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
