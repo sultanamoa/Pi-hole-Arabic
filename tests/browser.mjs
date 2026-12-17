@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const BASE = (process.env.PIHOLE_URL || 'http://127.0.0.1/admin').replace(/\/$/, ''); const PW = process.env.PIHOLE_PASSWORD || '';
 let chromium;
 try { ({ chromium } = await import('playwright')); } catch { chromium = createRequire((process.env.PLAYWRIGHT_DIR || '.') + '/package.json')('playwright').chromium; }
-const pages = ['index', 'queries', 'groups', 'groups/domains', 'settings/system', 'settings/dns', 'settings/dhcp', 'settings/api', 'settings/teleporter', 'gravity', 'network', 'messages', 'taillog?file=ftl'];
+const pages = ['index', 'queries', 'groups', 'groups/domains', 'settings/system', 'settings/dns', 'settings/dhcp', 'settings/api', 'settings/teleporter', 'gravity', 'network', 'messages', 'taillog?file=ftl', 'taillog?file=dnsmasq', 'taillog?file=webserver'];
 const combos = [['ar', 'dark'], ['en', 'light']];
 const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
 const problems = [];
@@ -33,6 +33,11 @@ for (const [lang, theme] of combos) {
     const csp = await p.evaluate(() => window.__csp || []); csp.forEach(v => bad('CSP violation: ' + v));
     if (await p.evaluate(() => document.documentElement.dir) !== (lang === 'ar' ? 'rtl' : 'ltr')) bad('wrong direction');
     if (!(await p.evaluate(() => !!document.querySelector('link[href*="soc/css/soc.css"]')))) bad('soc.css not linked');
+    if (pg.startsWith('taillog')) {
+      const lv = await p.evaluate(() => { const o = document.getElementById('output'); const cs = getComputedStyle(o);
+        return { ov: cs.overflowY, dir: cs.direction, btns: document.querySelectorAll('.soc-log-btn').length, h: o.clientHeight, vh: innerHeight }; });
+      if (lv.ov !== 'auto' || lv.dir !== 'ltr' || lv.btns !== 2 || lv.h > lv.vh) bad('live log viewer: ' + JSON.stringify(lv));
+    }
   }
   try { await p.evaluate(() => fetch('/api/auth', { method: 'DELETE', headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '' } })); } catch { /* ignore */ }
   await ctx.close();
