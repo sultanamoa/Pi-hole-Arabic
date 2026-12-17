@@ -677,3 +677,17 @@ html.soc body.page-taillog pre#output > hr { margin: 4px 0; border-color: var(--
 html.soc body.page-taillog .main-footer { margin-top: 0; }
 html.soc body.page-taillog .content-wrapper { min-height: 0 !important; }
 html.soc body.page-taillog pre#output { align-content: start; align-items: start; }
+
+/* ===== v9.2: live logs — larger adjustable font, severity colours ===== */
+html.soc { --sev-error: #F87171; --sev-warn: #FB923C; --sev-info: #60A5FA; }
+html.soc[data-theme="light"] { --sev-error: #B91C1C; --sev-warn: #C2410C; --sev-info: #1D4ED8; }
+html.soc body.page-taillog pre#output { font-size: var(--log-font, 15px); line-height: 1.65; }
+html.soc body.page-taillog pre#output > .log-entry { padding-block: 1px; border-inline-start: 3px solid transparent; }
+html.soc body.page-taillog pre#output > .soc-sev-error { color: var(--sev-error); border-left-color: var(--sev-error); background: color-mix(in srgb, var(--sev-error) 9%, transparent); }
+html.soc body.page-taillog pre#output > .soc-sev-warn { color: var(--sev-warn); border-left-color: var(--sev-warn); background: color-mix(in srgb, var(--sev-warn) 8%, transparent); }
+html.soc body.page-taillog pre#output > .soc-sev-info { border-left-color: color-mix(in srgb, var(--sev-info) 55%, transparent); }
+html.soc body.page-taillog pre#output .soc-sev-error .text-danger, html.soc body.page-taillog pre#output .soc-sev-error .text-red { color: var(--sev-error) !important; font-weight: 700; }
+html.soc body.page-taillog pre#output .soc-sev-warn .text-warning, html.soc body.page-taillog pre#output .soc-sev-warn .text-yellow { color: var(--sev-warn) !important; font-weight: 700; }
+html.soc body.page-taillog pre#output .text-success { color: var(--sev-info) !important; font-weight: 600; }
+html.soc body.page-taillog pre#output .soc-sev-error .text-muted, html.soc body.page-taillog pre#output .soc-sev-warn .text-muted { color: inherit !important; opacity: .8; }
+html.soc .soc-log-zoom { min-width: 36px; justify-content: center; font-weight: 700; font-family: var(--mono); }
