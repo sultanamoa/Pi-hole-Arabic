@@ -36,7 +36,7 @@ for (const [lang, theme] of combos) {
     if (pg.startsWith('taillog')) {
       const lv = await p.evaluate(() => { const o = document.getElementById('output'); const cs = getComputedStyle(o);
         return { ov: cs.overflowY, dir: cs.direction, btns: document.querySelectorAll('.soc-log-btn').length, h: o.clientHeight, vh: innerHeight }; });
-      if (lv.ov !== 'auto' || lv.dir !== 'ltr' || lv.btns !== 2 || lv.h > lv.vh) bad('live log viewer: ' + JSON.stringify(lv));
+      if (lv.ov !== 'auto' || lv.dir !== 'ltr' || lv.btns !== 4 || lv.h > lv.vh) bad('live log viewer: ' + JSON.stringify(lv));
     }
   }
   try { await p.evaluate(() => fetch('/api/auth', { method: 'DELETE', headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]')?.content || '' } })); } catch { /* ignore */ }
