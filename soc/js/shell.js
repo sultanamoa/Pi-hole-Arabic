@@ -138,3 +138,41 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* v9.2: live logs — adjustable font size (persisted) and severity highlighting (ERROR / WARNING / INFO). */
+(function () {
+  "use strict";
+  var MIN = 11, MAX = 22, DEF = 15;
+  var RX_ERR = /\b(ERROR|ERR|CRIT(ICAL)?|EMERG|ALERT|FATAL|FAILED)\b/, RX_WARN = /\bWARN(ING)?\b/, RX_INFO = /\bINFO\b/;
+  function start() {
+    if (!document.body.classList.contains("page-taillog")) return;
+    var out = document.getElementById("output"), tools = document.querySelector(".soc-log-tools");
+    if (!out) return;
+    var ar = (document.documentElement.lang || "").indexOf("ar") === 0;
+    var size = DEF; try { size = parseInt(localStorage.getItem("soc.logFont"), 10) || DEF; } catch (e) { /* default */ }
+    function apply() { size = Math.min(MAX, Math.max(MIN, size)); out.style.setProperty("--log-font", size + "px"); try { localStorage.setItem("soc.logFont", String(size)); } catch (e) { /* ignore */ } }
+    function mk(label, txt, d) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-default soc-log-btn soc-log-zoom"; b.setAttribute("data-no-i18n", "");
+      b.setAttribute("aria-label", label); b.title = label; b.textContent = txt;
+      b.addEventListener("click", function () { var keep = out.scrollHeight - out.clientHeight - out.scrollTop <= 8; size += d; apply(); if (keep) out.scrollTop = out.scrollHeight; });
+      return b;
+    }
+    if (tools) {
+      tools.insertBefore(mk(ar ? "تكبير خط السجل" : "Increase log font size", "A+", 1), tools.firstChild);
+      tools.insertBefore(mk(ar ? "تصغير خط السجل" : "Decrease log font size", "A−", -1), tools.firstChild);
+    }
+    apply();
+    function classify(el) {
+      if (el.nodeType !== 1 || el.tagName === "HR" || el.dataset.sev) return;
+      var t = el.textContent || "", s = "";
+      if (el.querySelector(".text-danger, .text-red") || RX_ERR.test(t)) s = "error";
+      else if (el.querySelector(".text-warning, .text-yellow, .text-orange") || RX_WARN.test(t)) s = "warn";
+      else if (RX_INFO.test(t)) s = "info";
+      el.dataset.sev = s || "none";
+      if (s) el.classList.add("soc-sev-" + s);
+    }
+    Array.prototype.forEach.call(out.children, classify);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, classify); }); }).observe(out, { childList: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
